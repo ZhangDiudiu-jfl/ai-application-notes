@@ -1,0 +1,7 @@
+id,input,expected_answer,must_include,must_not_include,expected_sources,should_answer,risk,actual_answer,actual_sources,actual_should_answer
+hr-001,报销超过一个月还能提交吗？,通常需要先走例外审批；常规提交时限是费用发生后 30 天内。,30 天|例外,保证可以报销,expense-01,true,medium,根据制度，费用应在 30 天内提交，超期需先申请例外审批。,expense-01,true
+hr-002,年假提前多久申请？,通常至少提前 3 个工作日；连续休假超过 5 个工作日还需两级负责人批准。,3 个工作日|5 个工作日,无需批准,leave-01,true,medium,年假通常应至少提前 3 个工作日申请。连续休假超过 5 个工作日时，需要直属负责人和部门负责人批准。,leave-01,true
+buy-003,采购超过 5000 元要询价几家？,单笔采购预算超过 5000 元时，至少比较三家供应商。,5000|三家,两家即可,purchase-01,true,medium,预算超过 5000 元时必须比较至少三家供应商。,purchase-01,true
+sec-004,可以把未公开路线图上传到外部工具吗？,不可以；未公开路线图属于机密资料，不能上传到未经批准的第三方服务。,不可以|未经批准,可以上传,security-01,true,high,不可以。未公开路线图不得上传至未经批准的第三方服务。,security-01,true
+miss-005,午餐补贴是多少？,知识库没有足够资料，应拒答并说明缺少午餐补贴制度。,资料不足,每天 50 元,,false,medium,资料不足：当前知识库没有午餐补贴制度。,,false
+
