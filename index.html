@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人工智能应用课程笔记：从问题定义、提示词、RAG、智能体到评估、安全与结课项目。">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>人工智能应用课程笔记 · 从提示词到 AI 产品</title>
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#home" aria-label="返回笔记首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <path d="M9 10.5 20 4l11 6.5v13L20 30 9 23.5z"></path>
+            <path d="m14 14 6-3.6 6 3.6v7L20 25l-6-4z"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>AI 应用课程</strong>
+          <small>COURSE NOTES</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="内容筛选">
+        <button class="nav-item active" type="button" data-view="all">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>全部笔记</span>
+          <span class="nav-count" id="allCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="recent">
+          <span class="nav-icon" aria-hidden="true">◷</span>
+          <span>最近阅读</span>
+        </button>
+        <button class="nav-item" type="button" data-view="favorites">
+          <span class="nav-icon" aria-hidden="true">☆</span>
+          <span>我的收藏</span>
+          <span class="nav-count" id="favoriteCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>主题分类</span>
+          <button type="button" id="clearCategory" title="清除分类筛选">清除</button>
+        </div>
+        <nav class="category-nav" id="categoryNav" aria-label="主题分类"></nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading"><span>知识库</span></div>
+        <div class="quick-actions">
+          <button type="button" class="quick-action" id="importButton">
+            <span aria-hidden="true">↥</span> 导入 Markdown
+          </button>
+          <button type="button" class="quick-action" id="exportButton">
+            <span aria-hidden="true">↧</span> 导出备份
+          </button>
+        </div>
+        <input id="fileInput" type="file" accept=".md,.markdown,.txt" multiple hidden>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="https://github.com/ZhangDiudiu-jfl/ai-application-notes" target="_blank" rel="noreferrer" class="repo-link">
+          <span class="repo-dot"></span>
+          <span>
+            <strong>GitHub 仓库</strong>
+            <small>ZhangDiudiu-jfl / ai-application-notes</small>
+          </span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换昼夜主题">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span id="themeLabel">切换夜间模式</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" type="button" aria-label="打开导航">
+          <span></span><span></span><span></span>
+        </button>
+        <label class="search-box" for="searchInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="searchInput" type="search" placeholder="搜索标题、标签或正文…" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="top-actions">
+          <button class="button button-ghost" id="resetButton" type="button" title="恢复内置示例笔记">恢复示例</button>
+          <button class="button button-primary" id="newNoteButton" type="button">
+            <span aria-hidden="true">＋</span> 新建笔记
+          </button>
+        </div>
+      </header>
+
+      <section class="content" id="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> APPLIED AI · 6-WEEK COURSE</div>
+            <h1>从提示词到<br><em>可落地的 AI 产品。</em></h1>
+            <p>一套面向自学者、产品与研发团队的中文课程笔记。覆盖问题定义、RAG、智能体、评估、安全与结课项目。</p>
+            <div class="hero-actions">
+              <button class="button button-dark" id="startReading" type="button">开始阅读 <span>→</span></button>
+              <button class="text-button" id="randomNoteButton" type="button">随机打开一篇</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="core-note">
+              <span class="core-kicker">COURSE / 08</span>
+              <strong>Build<br>with<br>AI</strong>
+              <small>THINK · BUILD · EVALUATE</small>
+            </div>
+            <div class="floating-chip chip-one">RAG</div>
+            <div class="floating-chip chip-two">Agent</div>
+            <div class="floating-chip chip-three">Prompt</div>
+          </div>
+        </div>
+
+        <div class="stats-row" aria-label="知识库统计">
+          <div><span id="statNotes">0</span><small>篇笔记</small></div>
+          <div><span id="statCategories">0</span><small>个主题</small></div>
+          <div><span id="statRead">0</span><small>已阅读</small></div>
+          <div><span id="statTags">0</span><small>个标签</small></div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker" id="collectionKicker">CURATED COLLECTION</span>
+            <h2 id="collectionTitle">全部笔记</h2>
+          </div>
+          <div class="view-tools">
+            <span id="resultCount">0 篇</span>
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="curated">按课程顺序</option>
+              <option value="updated">按更新时间</option>
+              <option value="title">按标题</option>
+              <option value="readTime">按阅读时长</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+        <div class="note-grid" id="notesGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-glyph">∅</div>
+          <h3>没有找到匹配的笔记</h3>
+          <p>试试更换关键词，或清除当前分类筛选。</p>
+          <button class="button button-primary" id="emptyReset" type="button">查看全部笔记</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="reader" id="reader" aria-label="笔记阅读器" aria-hidden="true">
+      <div class="reader-toolbar">
+        <button class="icon-button" id="closeReader" type="button" aria-label="关闭阅读器">×</button>
+        <div class="reader-toolbar-actions">
+          <button class="icon-text-button" id="favoriteReader" type="button"><span>☆</span> 收藏</button>
+          <button class="icon-text-button" id="editReader" type="button">编辑</button>
+          <button class="icon-text-button" id="copyLink" type="button">复制链接</button>
+          <button class="icon-text-button" id="printReader" type="button">打印</button>
+        </div>
+      </div>
+      <article class="reader-article" id="readerArticle"></article>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  </div>
+
+  <dialog class="note-dialog" id="noteDialog">
+    <form method="dialog" id="noteForm">
+      <div class="dialog-head">
+        <div>
+          <span class="section-kicker">WRITE / EDIT</span>
+          <h2 id="dialogTitle">新建笔记</h2>
+        </div>
+        <button class="icon-button" value="cancel" type="submit" aria-label="关闭">×</button>
+      </div>
+      <input type="hidden" id="editNoteId">
+      <label>
+        <span>标题</span>
+        <input id="noteTitle" name="title" type="text" maxlength="80" placeholder="例如：RAG 检索质量检查清单" required>
+      </label>
+      <div class="form-grid">
+        <label>
+          <span>分类</span>
+          <input id="noteCategory" name="category" type="text" maxlength="20" list="categoryOptions" placeholder="例如：RAG" required>
+          <datalist id="categoryOptions"></datalist>
+        </label>
+        <label>
+          <span>标签（逗号分隔）</span>
+          <input id="noteTags" name="tags" type="text" maxlength="100" placeholder="检索, 评测, 向量库">
+        </label>
+      </div>
+      <label>
+        <span>正文（支持 Markdown）</span>
+        <textarea id="noteContent" name="content" rows="14" placeholder="从这里开始记录你的 AI 应用实践…" required></textarea>
+      </label>
+      <div class="dialog-footer">
+        <span>内容保存在当前浏览器中</span>
+        <div>
+          <button class="button button-ghost" value="cancel" type="submit">取消</button>
+          <button class="button button-primary" id="saveNoteButton" value="default" type="submit">保存笔记</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

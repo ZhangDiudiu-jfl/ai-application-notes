@@ -1,0 +1,18 @@
+{
+  "name": "人工智能应用课程笔记",
+  "short_name": "AI Course",
+  "description": "从提示词到可落地的 AI 产品：课程笔记、实验、模板与结课项目",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
