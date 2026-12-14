@@ -1,0 +1,8 @@
+interface:
+  display_name: "大田作物种植指导"
+  short_description: "面向农户的大田作物实证种植规划、田间诊断、操作指导与风险把控"
+  brand_color: "#2F6B3B"
+  default_prompt: "使用 $field-crop-advisor 为我的地块制定一份可执行、有科学依据的大田作物种植方案。"
+
+policy:
+  allow_implicit_invocation: true
